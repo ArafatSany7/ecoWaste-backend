@@ -12,6 +12,7 @@ import { AuditLogRoutes } from "../modules/auditLog/auditLog.route";
 import { AnalyticsRoutes } from "../modules/analytics/analytics.route";
 import { NotificationRoutes } from "../modules/notification/notification.route";
 import { UploadRoutes } from "../modules/upload/upload.route";
+import { UserRoutes } from "../modules/user/user.route";
 
 const router = express.Router();
 
@@ -67,6 +68,10 @@ const moduleRoutes = [
   {
     path: "/uploads",
     route: UploadRoutes,
+  },
+  {
+    path: "/users",
+    route: UserRoutes,
   },
 ];
 

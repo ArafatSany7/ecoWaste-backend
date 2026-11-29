@@ -53,6 +53,7 @@ model User {
   passwordHash     String
   role             Role              @default(CITIZEN)
   status           UserStatus        @default(ACTIVE)
+  avatarUrl        String?
   isDeleted        Boolean           @default(false)
   createdAt        DateTime          @default(now())
   updatedAt        DateTime          @updatedAt
@@ -108,6 +109,8 @@ model ServiceZone {
   id               String             @id @default(uuid())
   name             String             @unique
   city             String
+  latitude         Float?
+  longitude        Float?
   isDeleted        Boolean            @default(false)
   collectorProfiles CollectorProfile[]
   wasteRequests    WasteRequest[]

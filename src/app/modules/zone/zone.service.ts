@@ -1,9 +1,23 @@
 import prisma from "../../lib/prisma";
 import AppError from "../../errors/AppError";
 
-const createZone = async (payload: { name: string; city: string }) => {
+type ZonePayload = {
+  name: string;
+  city: string;
+  latitude?: number | null;
+  longitude?: number | null;
+};
+
+const pickZoneFields = (p: Partial<ZonePayload>) => ({
+  ...(p.name !== undefined ? { name: p.name } : {}),
+  ...(p.city !== undefined ? { city: p.city } : {}),
+  ...(p.latitude !== undefined ? { latitude: p.latitude } : {}),
+  ...(p.longitude !== undefined ? { longitude: p.longitude } : {}),
+});
+
+const createZone = async (payload: ZonePayload) => {
   const result = await prisma.serviceZone.create({
-    data: payload,
+    data: { ...pickZoneFields(payload), name: payload.name, city: payload.city },
   });
   return result;
 };
@@ -27,12 +41,12 @@ const getZoneById = async (id: string) => {
   return result;
 };
 
-const updateZone = async (id: string, payload: Partial<{ name: string; city: string }>) => {
+const updateZone = async (id: string, payload: Partial<ZonePayload>) => {
   await getZoneById(id);
 
   const result = await prisma.serviceZone.update({
     where: { id },
-    data: payload,
+    data: pickZoneFields(payload),
   });
   return result;
 };
