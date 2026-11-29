@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import catchAsync from "../../utils/catchAsync";
 import sendResponse from "../../utils/sendResponse";
+import { FleetService } from "./fleet.service";
 import { TrackingService } from "./tracking.service";
 
 const updateMyLocation = catchAsync(async (req: Request, res: Response) => {
@@ -36,7 +37,20 @@ const getRequestTracking = catchAsync(async (req: Request, res: Response) => {
 	});
 });
 
+const getFleet = catchAsync(async (_req: Request, res: Response) => {
+	const result = await FleetService.getFleet();
+
+	res.setHeader("Cache-Control", "no-store");
+	sendResponse(res, {
+		statusCode: 200,
+		success: true,
+		message: "Fleet retrieved successfully",
+		data: result,
+	});
+});
+
 export const TrackingController = {
 	updateMyLocation,
+	getFleet,
 	getRequestTracking,
 };
