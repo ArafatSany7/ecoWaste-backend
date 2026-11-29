@@ -4,8 +4,12 @@ import validateRequest from "../../middlewares/validateRequest";
 import { AdminController } from "./admin.controller";
 import { CollectorValidation } from "../collector/collector.validation";
 import { AdminValidation } from "./admin.validation";
+import { TrackingController } from "../tracking/tracking.controller";
+import { trackingLimiter } from "../../middlewares/rateLimiters";
 
 const router = express.Router();
+
+router.get("/fleet", trackingLimiter, auth("ADMIN"), TrackingController.getFleet);
 
 router.patch(
   "/requests/:id/approve",
