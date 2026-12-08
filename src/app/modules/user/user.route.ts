@@ -26,4 +26,13 @@ router.patch(
 	UserController.updateMyAvatar,
 );
 
+router.get("/", auth("ADMIN"), UserController.getAllUsers);
+
+router.patch(
+	"/:id/status",
+	auth("ADMIN"),
+	validateRequest(UserValidation.updateStatusSchema),
+	UserController.updateUserStatus,
+);
+
 export const UserRoutes = router;

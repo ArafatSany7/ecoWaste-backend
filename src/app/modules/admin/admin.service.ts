@@ -233,7 +233,13 @@ const verifyCompletion = async (requestId: string, adminId: string, ipAddress?: 
 };
 
 const createCollector = async (payload: any) => {
-  const { email, password, firstName, lastName, phone, zoneId } = payload;
+  // validateRequest doesn't write parsed values back, so trim here.
+  const email = String(payload.email).trim();
+  const firstName = String(payload.firstName).trim();
+  const lastName = String(payload.lastName).trim();
+  const phone = String(payload.phone).trim();
+  const zoneId = String(payload.zoneId).trim();
+  const { password } = payload;
 
   const existingUser = await prisma.user.findUnique({
     where: { email },
@@ -241,6 +247,14 @@ const createCollector = async (payload: any) => {
 
   if (existingUser) {
     throw new AppError(400, "User with this email already exists");
+  }
+
+  const zone = await prisma.serviceZone.findUnique({
+    where: { id: zoneId },
+    select: { isDeleted: true },
+  });
+  if (!zone || zone.isDeleted) {
+    throw new AppError(400, "That service zone doesn't exist");
   }
 
   const saltRounds = Number(config.bcrypt_salt_rounds) || 10;

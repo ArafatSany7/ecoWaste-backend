@@ -23,13 +23,13 @@ router.get(
 router.get(
 	"/avatar-signature",
 	auth("CITIZEN", "COLLECTOR", "ADMIN"),
-	catchAsync(async (_req: Request, res: Response) => {
+	catchAsync(async (req: Request, res: Response) => {
 		res.setHeader("Cache-Control", "no-store");
 		sendResponse(res, {
 			statusCode: 200,
 			success: true,
 			message: "Upload signature created",
-			data: UploadService.createAvatarUploadSignature(),
+			data: UploadService.createAvatarUploadSignature(req.user.userId),
 		});
 	}),
 );

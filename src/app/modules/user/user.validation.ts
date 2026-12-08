@@ -14,8 +14,18 @@ const optionalText = (min: number, max: number, label: string) =>
 const updateProfileSchema = z.object({
 	body: z
 		.object({
-			firstName: optionalText(1, 50, "First name"),
-			lastName: optionalText(1, 50, "Last name"),
+			firstName: z
+				.string()
+				.trim()
+				.min(1, "First name can't be empty")
+				.max(50, "First name must be at most 50 characters")
+				.optional(),
+			lastName: z
+				.string()
+				.trim()
+				.min(1, "Last name can't be empty")
+				.max(50, "Last name must be at most 50 characters")
+				.optional(),
 			phone: z
 				.string()
 				.trim()
@@ -33,4 +43,18 @@ const updateAvatarSchema = z.object({
 	body: z.object({ avatarUrl: z.url().max(500).nullable() }).strict(),
 });
 
-export const UserValidation = { updateProfileSchema, updateAvatarSchema };
+const updateStatusSchema = z.object({
+	body: z
+		.object({
+			status: z.enum(["ACTIVE", "BLOCKED"], {
+				message: "Status must be ACTIVE or BLOCKED",
+			}),
+		})
+		.strict(),
+});
+
+export const UserValidation = {
+	updateProfileSchema,
+	updateAvatarSchema,
+	updateStatusSchema,
+};

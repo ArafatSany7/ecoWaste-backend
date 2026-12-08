@@ -43,4 +43,36 @@ const updateMyAvatar = catchAsync(async (req: Request, res: Response) => {
 	});
 });
 
-export const UserController = { getMyProfile, updateMyProfile, updateMyAvatar };
+const getAllUsers = catchAsync(async (_req: Request, res: Response) => {
+	const result = await UserService.getAllUsers();
+	res.setHeader("Cache-Control", "no-store");
+	sendResponse(res, {
+		statusCode: 200,
+		success: true,
+		message: "Users retrieved successfully",
+		data: result,
+	});
+});
+
+const updateUserStatus = catchAsync(async (req: Request, res: Response) => {
+	const result = await UserService.updateUserStatus(
+		req.user.userId,
+		String(req.params.id),
+		req.body.status,
+		req.ip,
+	);
+	sendResponse(res, {
+		statusCode: 200,
+		success: true,
+		message: result.status === "BLOCKED" ? "User blocked" : "User unblocked",
+		data: result,
+	});
+});
+
+export const UserController = {
+	getMyProfile,
+	updateMyProfile,
+	updateMyAvatar,
+	getAllUsers,
+	updateUserStatus,
+};
